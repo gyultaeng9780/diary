@@ -52,7 +52,7 @@ h3{font-size:15px;margin:0 0 10px;font-weight:700}
 .mini button.h::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--out)}
 .mini button.t.h::after{background:#fff}
 .clock{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 0}
-.flip{width:64px;height:72px;border-radius:8px;font-size:40px;font-weight:900;color:#2b2b2b;
+.flip{will-change:opacity;width:64px;height:72px;border-radius:8px;font-size:40px;font-weight:900;color:#2b2b2b;
 background:linear-gradient(180deg,#bdbdbd 0,#a9a9a9 49%,#8f8f8f 50%,#a3a3a3 100%);box-shadow:0 3px 0 #6f6f6f,inset 0 1px 0 #ddd;font-variant-numeric:tabular-nums}
 .colon{font-size:32px;font-weight:900}
 .cdate{text-align:center;font-weight:700;margin-top:10px}
@@ -156,7 +156,7 @@ textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line
 .big button{min-height:62px;padding:5px}.big .m{display:none}.tabs{width:100%}.tabs a{flex:1;min-width:0;padding:0 6px}.big .e{font-size:10px}
 .moods,.tot{justify-content:center}.links{grid-template-columns:repeat(4,minmax(0,1fr))}.fold svg{width:56px;height:50px}.fold span{font-size:13px}h3{text-align:center}}
 @media(max-width:420px){.flip{width:54px;height:62px;font-size:34px}.boxes span{width:34px;height:34px;font-size:20px}.bar{grid-template-columns:70px minmax(0,1fr) 84px}}
-@media(prefers-reduced-motion:no-preference){.flip.tick{animation:tk .35s ease}@keyframes tk{0%{transform:rotateX(70deg)}100%{transform:none}}}
+@media(prefers-reduced-motion:no-preference){.flip.tick{animation:tk .3s ease-out}@keyframes tk{0%{opacity:.45}100%{opacity:1}}}
 :root{color-scheme:dark;--bg:#3a3b3d;--paper:#2a2b2d;--card:#4a4b4e;--card2:#4a4b4e;--line:#5c5d60;--ink:#ececec;--mute:#b0b0b0;--g:#ff7a1a}
 .banner{background:linear-gradient(180deg,#5a5b5e,#3a3b3d);background-image:repeating-linear-gradient(90deg,#2e2f31 0 3px,transparent 3px 9px)}
 .card{border-radius:10px;box-shadow:inset 0 1px 0 #6a6b6e,0 6px 14px rgba(0,0,0,.4);border:1px solid #2a2b2d}.flip{background:#111;color:#ff7a1a;box-shadow:inset 0 0 12px rgba(255,122,26,.25);text-shadow:0 0 10px #ff7a1a}
