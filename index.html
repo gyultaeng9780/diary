@@ -192,20 +192,24 @@ html:not(.day) .boxes{background:repeating-linear-gradient(90deg,rgba(255,255,25
 html:not(.day) .boxes span{color:#d8d8d8;text-shadow:0 -1px 0 #222,0 1px 0 #7a7b7e}
 @media(max-width:760px){.brand{justify-content:center}.brand .leaf{margin:0}.head{margin-top:20px}.boxes{padding:10px 38px;gap:6px}.boxes::before{left:13px}.boxes::after{right:13px}.boxes span{font-size:26px;height:34px}}
 
-/* 글자 정중앙 보정: 화면 글자 모양 기준, 칸 높이 그대로 위아래 여백만 이동. 탭(터치) 기기는 0.5px 더 아래로 */
+/* 글자 정중앙 보정 (실제 사이트 Noto Sans KR 기준 측정): 칸 높이 그대로 위아래 여백만 이동. 탭(터치) 기기는 0.5px 더 아래로 */
 :root{--tb:0px}@media(pointer:coarse){:root{--tb:.5px}}
-.navrow .ib{padding-top:max(0px,calc(2*(0.5px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(0.5px + var(--tb))))!important}
-.tb{padding-top:max(0px,calc(2*(1.4px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(1.4px + var(--tb))))!important}
-.hb .tb{padding-top:max(0px,calc(2*(0.25px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(0.25px + var(--tb))))!important}
-.mini button{padding-top:max(0px,calc(2*(1.22px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(1.22px + var(--tb))))!important}
-.mini .w{padding-top:max(0px,calc(2*(0.6px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(0.6px + var(--tb))))!important}
-.flip{padding-top:max(0px,calc(2*(0.64px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(0.64px + var(--tb))))!important}
-.boxes span{padding-top:max(0px,calc(2*(1.5px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(1.5px + var(--tb))))!important}
-.chip{padding-top:max(0px,calc(2*(1.07px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(1.07px + var(--tb))))!important}
-.big .t .n span{padding-top:max(0px,calc(2*(1.25px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(1.25px + var(--tb))))!important}
-.tag{padding-top:max(0px,calc(2*(1.0px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(1.0px + var(--tb))))!important}
-.seg button{padding-top:max(0px,calc(2*(1.38px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(1.38px + var(--tb))))!important}
-.x{padding-top:max(0px,calc(2*(0.25px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(0.25px + var(--tb))))!important}
+.tabs a{padding-top:max(0px,calc(2*(-1px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-1px + var(--tb))))!important}
+.hr .tb{padding-top:max(0px,calc(2*(-1px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-1px + var(--tb))))!important}
+.navrow .tb, #goToday{padding-top:max(0px,calc(2*(-0.5px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-0.5px + var(--tb))))!important}
+.lhead .tb{padding-top:max(0px,calc(2*(-0.5px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-0.5px + var(--tb))))!important}
+.hb .tb{padding-top:max(0px,calc(2*(-1px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-1px + var(--tb))))!important}
+.add{padding-top:max(0px,calc(2*(-1px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-1px + var(--tb))))!important}
+.chip{padding-top:max(0px,calc(2*(-0.7px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-0.7px + var(--tb))))!important}
+.tag{padding-top:max(0px,calc(2*(-1px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-1px + var(--tb))))!important}
+.ftag{padding-top:max(0px,calc(2*(-1px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-1px + var(--tb))))!important}
+.seg button{padding-top:max(0px,calc(2*(-0.75px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-0.75px + var(--tb))))!important}
+.mini button{padding-top:max(0px,calc(2*(-0.8px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-0.8px + var(--tb))))!important}
+.mini .w{padding-top:max(0px,calc(2*(-0.45px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-0.45px + var(--tb))))!important}
+.flip{padding-top:max(0px,calc(2*(-2.2px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-2.2px + var(--tb))))!important}
+.boxes span{padding-top:max(0px,calc(2*(-1px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-1px + var(--tb))))!important}
+.big .t .n span{padding-top:max(0px,calc(2*(-0.16px + var(--tb))))!important;padding-bottom:max(0px,calc(-2*(-0.16px + var(--tb))))!important}
+.hb a{padding-left:1.6px!important}
 .chip{position:relative;padding-left:30px!important;padding-right:30px!important}.chip i{position:absolute;left:13px;top:50%;margin-top:-5px}
 
 
@@ -256,6 +260,12 @@ html:not(.day) .boxes::before{background-image:url("data:image/svg+xml,%3Csvg%20
 @media(max-width:760px){.cform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cform .add,.fform .add{grid-column:1/-1}.fform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fform #fTag{grid-column:1/-1}}
 .wk small{white-space:nowrap;font-size:12px;letter-spacing:-.2px}
 .hr .tb{background:var(--paper);border:1px solid var(--line);height:40px;font-weight:700}.hr .tb[hidden]{display:none}
+
+/* 버튼 가독성: 보조 버튼도 테두리·그림자로 확실히 보이게 */
+html.day .tb,html.day .hb .tb,html.day .card:not(.paper)>.navrow:not(:first-child) .ib,html.day main>.navrow .ib,html.day section>.navrow .ib{background:#fff;border:1px solid #a3a3a1;box-shadow:0 2px 0 #b5b5b3;color:#2b2b2b}
+html:not(.day) .tb,html:not(.day) .hb .tb,html:not(.day) main>.navrow .ib,html:not(.day) section>.navrow .ib{background:#5a5b5f;border:1px solid #74757a;box-shadow:0 2px 0 #1c1d1f;color:#f2f2f2}
+.add{box-shadow:0 2px 0 rgba(0,0,0,.28)}html.day .chip{border-color:#a3a3a1}
+.tb:hover,.ib:hover{filter:brightness(1.06)}.add:hover{filter:brightness(1.05)}
 </style>
 </head>
 <body>
