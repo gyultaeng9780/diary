@@ -255,6 +255,7 @@ html:not(.day) .boxes::before{background-image:url("data:image/svg+xml,%3Csvg%20
 .ftags{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
 @media(max-width:760px){.cform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cform .add,.fform .add{grid-column:1/-1}.fform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fform #fTag{grid-column:1/-1}}
 .wk small{white-space:nowrap;font-size:12px;letter-spacing:-.2px}
+.hr .tb{background:var(--paper);border:1px solid var(--line);height:40px;font-weight:700}.hr .tb[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -263,7 +264,7 @@ html:not(.day) .boxes::before{background-image:url("data:image/svg+xml,%3Csvg%20
   
   <div class="head">
     <div class="brand"><div class="boxes" aria-label="DIARY"><span class="c">D</span><span class="c">I</span><span class="c">A</span><span class="c">R</span><span class="c">Y</span></div></div>
-    <div class="hr"><div class="sync" id="sync">이 브라우저에 저장</div><div class="mode" id="mode"><button class="c" data-m="day" aria-label="낮 모드" title="낮"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button><button class="c" data-m="night" aria-label="밤 모드" title="밤"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" transform="translate(.34 -.34)"/></svg></button></div></div>
+    <div class="hr"><div class="sync" id="sync">이 브라우저에 저장</div><button class="tb c" id="login" hidden>구글 로그인</button><div class="mode" id="mode"><button class="c" data-m="day" aria-label="낮 모드" title="낮"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button><button class="c" data-m="night" aria-label="밤 모드" title="밤"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" transform="translate(.34 -.34)"/></svg></button></div></div>
   </div>
   <nav class="tabs" id="tabs"><a class="c" href="#home">홈</a><a class="c" href="#calendar">캘린더</a><a class="c" href="#money">가계부</a><a class="c" href="#stats">통계</a></nav>
 
@@ -381,6 +382,9 @@ html:not(.day) .boxes::before{background-image:url("data:image/svg+xml,%3Csvg%20
 <symbol id="fd" viewBox="0 0 68 60"><path d="M4 10a4 4 0 0 1 4-4h15l5 5h32a4 4 0 0 1 4 4v37a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M4 10a4 4 0 0 1 4-4h15l5 5h32a4 4 0 0 1 4 4v37a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#000" opacity=".25"/><rect x="13" y="3" width="38" height="32" rx="2" fill="#fff" stroke="#333" stroke-width="1.6"/><path d="M19 11h26M19 17h26M19 23h18" stroke="#333" stroke-width="2.2" stroke-linecap="round"/><path d="M2 24a4 4 0 0 1 4-4h56a4 4 0 0 1 4 4l-3 28a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M6 24h56" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></symbol>
 </defs></svg>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 {
 const setMode=m=>{document.documentElement.classList.toggle("day",m==="day");document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));try{localStorage.setItem("gyul_mode",m)}catch(e){}};
@@ -544,6 +548,27 @@ const docsOf=s=>{const a=s?.docs||(Array.isArray(s)?s:[]);return a.map(d=>({id:d
    if(!any&&!migrated&&(Object.keys(S.days).length||S.links.length)){migrated=true;for(const k in S.days)save(k,1);save('settings',1);save('comm',1);setSync('계정에 저장됨');return}
    migrated=true;S.days=days;S.links=links;if(Array.isArray(fixed))S.fixed=fixed;if(Array.isArray(comm))S.comm=comm;norm();lsSave();renderAll(true);setSync('계정에 저장됨')},()=>{clearTimeout(to);setSync('이 브라우저에 저장')});
  }catch(e){clearTimeout(to)}})();
+/* Firebase: 구글 로그인 + Firestore(서울) 저장 */
+(()=>{if(!window.firebase)return;
+ const app=firebase.initializeApp({apiKey:"AIzaSyCPy-zdF9MskNAxtGpoU6OTYu5J7gonvSI",authDomain:"gyultaengd.firebaseapp.com",projectId:"gyultaengd",storageBucket:"gyultaengd.firebasestorage.app",messagingSenderId:"474882558681",appId:"1:474882558681:web:1025f03858c14b68844cc8"});
+ const auth=firebase.auth(),fdb=firebase.firestore();const btn=$('#login');let unsub=[];
+ const ref=(uid,k)=>{const b=fdb.collection('users').doc(uid);return (k==='settings'||k==='comm')?b.collection('meta').doc(k):b.collection('days').doc(k)};
+ btn.onclick=async()=>{if(auth.currentUser){await auth.signOut();return}const p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p)}catch(e){if(/popup/.test(e.code||''))auth.signInWithRedirect(p);else setSync('로그인 실패')}};
+ auth.onAuthStateChanged(async u=>{unsub.forEach(f=>f());unsub=[];btn.hidden=false;
+  if(!u){col=null;btn.textContent='구글 로그인';setSync('이 브라우저에만 저장 중');return}
+  btn.textContent='로그아웃';setSync('불러오는 중…');
+  const uid=u.uid,base=fdb.collection('users').doc(uid);
+  try{const [ds,ms]=await Promise.all([base.collection('days').get(),base.collection('meta').get()]);
+   col={doc:k=>({set:v=>ref(uid,k).set(v).catch(()=>setSync('저장 실패 — 다시 시도해 주세요')),delete:()=>ref(uid,k).delete().catch(()=>{})})};
+   if(ds.empty&&ms.empty){for(const k in S.days)save(k,1);save('settings',1);save('comm',1)}
+   else{const d={};ds.forEach(x=>d[x.id]=x.data());S.days=d;ms.forEach(x=>{const v=x.data();if(x.id==='settings'){S.links=v.links||[];if(Array.isArray(v.fixed))S.fixed=v.fixed}if(x.id==='comm')S.comm=v.list||[]});norm();lsSave();renderAll(true)}
+   setSync('구글 계정에 저장됨');
+   unsub.push(base.collection('days').onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;const d={};s.forEach(x=>d[x.id]=x.data());S.days=d;lsSave();renderAll(true)}));
+   unsub.push(base.collection('meta').onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;s.forEach(x=>{const v=x.data();if(x.id==='settings'){S.links=v.links||[];if(Array.isArray(v.fixed))S.fixed=v.fixed}if(x.id==='comm')S.comm=v.list||[]});norm();lsSave();renderAll(true)}));
+  }catch(e){col=null;setSync(e.code==='permission-denied'?'이 계정은 저장 권한이 없어요':'연결 실패 — 이 브라우저에 저장 중')}
+ });
+})();
+
 }
 </script>
 </body>
