@@ -307,6 +307,12 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
 #tstat .tr{height:14px;background:var(--paper);border-radius:7px;overflow:hidden}#tstat .tr i{display:block;height:100%;border-radius:7px}
 #tstat .v{text-align:right;font-weight:700;white-space:nowrap}
 @media(max-width:600px){.tmgr .row{grid-template-columns:minmax(0,1fr) 32px}.tmgr .row .sw8{grid-column:1/-1}.tmgr .row span:empty{display:none}.acts li{grid-template-columns:28px auto minmax(0,1fr) 32px}#tstat .tsr{grid-template-columns:72px minmax(0,1fr) 90px}}
+
+/* 일기 창 정중앙 보정 (실제 사이트 측정) */
+.tagadd button{position:relative;padding:0 30px!important;padding-bottom:calc(2px - 2*var(--tb))!important}.tagadd button i{position:absolute;left:13px;top:50%;margin-top:-5px}
+.dsec .tb{padding-left:1.7px!important;padding-right:0!important;padding-bottom:calc(2px - 2*var(--tb))!important;width:84px}
+#openDlg{padding-left:2.2px!important;padding-right:0!important}
+.apill{padding-bottom:calc(2px - 2*var(--tb))!important}
 </style>
 </head>
 <body>
