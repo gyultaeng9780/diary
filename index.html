@@ -333,6 +333,8 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
 .cchip .x{width:28px;height:28px}.cchip .x .ico{width:14px;height:14px}
 .cadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.cadd input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 10px;font-size:16px}
 .inote{height:34px;border:1px solid transparent;border-radius:8px;background:transparent;padding:0 8px;font-size:15px;width:100%;color:var(--ink)}.inote:hover{border-color:var(--line)}.inote:focus{border-color:var(--g);background:var(--paper);outline:none}.inote::placeholder{color:var(--mute);opacity:.7}
+.istack{display:flex;flex-direction:column;gap:0;min-width:0}.istack .inote{height:30px;font-weight:500}.imemo{height:24px;border:1px solid transparent;border-radius:6px;background:transparent;padding:0 8px;font-size:12.5px;width:100%;color:var(--mute)}.imemo:hover{border-color:var(--line)}.imemo:focus{border-color:var(--g);background:var(--paper);outline:none;color:var(--ink)}.imemo::placeholder{color:var(--mute);opacity:.6}
+#items li{grid-template-columns:84px minmax(0,1fr) auto auto}#items li .tag{justify-self:start;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -413,7 +415,7 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
         <div class="seg"><button class="c on" data-t="out">지출</button><button class="c" data-t="in">수입</button></div>
         <select id="cat" aria-label="분류"></select>
         <input id="amt" inputmode="numeric" placeholder="금액" aria-label="금액">
-        <input id="note" placeholder="추가 설명 (선택)" aria-label="추가 설명">
+        <input id="note" placeholder="이름 (예: 아빠용돈)" aria-label="이름">
         <button class="add c" id="addItem">추가</button>
       </div>
       <div class="catmgr" id="catmgr" hidden></div>
@@ -529,7 +531,7 @@ function renderDay(remote){const d=new Date(sel+'T00:00'),v=S.days[sel]||{memo:'
  document.querySelectorAll('.dS').forEach(e=>e.textContent=sel===K(new Date())?'오늘':'');
  $('#moods').innerHTML=MOODS.map(m=>`<button class="chip c${v.mood===m[0]?' on':''}" data-m="${m[0]}"><i style="background:${m[2]}"></i>${m[1]}</button>`).join('');
  if(!(remote&&document.activeElement===$('#memo')))$('#memo').value=v.memo||'';
- $('#items').innerHTML=(v.items||[]).length?v.items.map(i=>`<li><span class="tag c">${esc(i.cat)}</span><input class="inote" data-ni="${esc(i.id)}" value="${esc(i.note||'')}" placeholder="추가 설명 쓰기" aria-label="${esc(i.cat)} 추가 설명"><span class="amt ${i.t}">${i.t==='out'?'-':'+'}${won(i.amt)}</span><button class="x c" data-id="${esc(i.id)}" aria-label="삭제"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li>`).join(''):'<li class="empty" style="display:block">아직 기록한 지출·수입이 없어요</li>';
+ $('#items').innerHTML=(v.items||[]).length?v.items.map(i=>`<li><span class="tag c">${esc(i.cat)}</span><span class="istack"><input class="inote" data-ni="${esc(i.id)}" value="${esc(i.note||'')}" placeholder="이름 쓰기" aria-label="${esc(i.cat)} 이름"><input class="imemo" data-mi="${esc(i.id)}" value="${esc(i.memo||'')}" placeholder="+ 추가 설명" aria-label="${esc(i.cat)} 추가 설명"></span><span class="amt ${i.t}">${i.t==='out'?'-':'+'}${won(i.amt)}</span><button class="x c" data-id="${esc(i.id)}" aria-label="삭제"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li>`).join(''):'<li class="empty" style="display:block">아직 기록한 지출·수입이 없어요</li>';
  const o=sum(v,'out'),n=sum(v,'in');$('#dTot').innerHTML=$('#cTot').innerHTML=`<span>지출 <b class="amt out">${won(o)}</b></span><span>수입 <b class="amt in">${won(n)}</b></span>`}
 function renderCat(){$('#cat').innerHTML=S.cats[type].map(c=>`<option>${esc(c)}</option>`).join('');renderCatMgr();
  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===type))}
@@ -664,8 +666,8 @@ const addItem=()=>{const amt=Number($('#amt').value.replace(/\D/g,''));if(!amt){
  day(sel).items.push({id:Date.now().toString(36),t:type,cat:$('#cat').value,amt,note:$('#note').value.trim()});
  $('#amt').value='';$('#note').value='';save(sel,1);renderAll()};
 $('#addItem').onclick=addItem;
-$('#items').addEventListener('input',e=>{const n=e.target.closest('[data-ni]');if(!n)return;const it=(day(sel).items||[]).find(x=>x.id===n.dataset.ni);if(it){it.note=n.value;save(sel)}});
-$('#items').addEventListener('keydown',e=>{if(e.target.closest('[data-ni]')&&e.key==='Enter')e.target.blur()});['#amt','#note'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')addItem()}));
+$('#items').addEventListener('input',e=>{const n=e.target.closest('[data-ni],[data-mi]');if(!n)return;const id=n.dataset.ni||n.dataset.mi;const it=(day(sel).items||[]).find(x=>x.id===id);if(!it)return;if(n.dataset.ni)it.note=n.value;else it.memo=n.value;save(sel)});
+$('#items').addEventListener('keydown',e=>{if(e.target.closest('[data-ni],[data-mi]')&&e.key==='Enter')e.target.blur()});['#amt','#note'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')addItem()}));
 $('#items').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const v=day(sel);v.items=v.items.filter(i=>i.id!==b.dataset.id);save(sel,1);renderAll()});
 
 $('#editF').onclick=()=>{editF=!editF;renderFixed()};
