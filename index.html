@@ -92,6 +92,7 @@ textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line
 
 .fold svg{width:68px;height:60px}
 .fold span{font-size:14px;font-weight:700;text-align:center;line-height:1.3}
+.links.ed{display:flex;flex-direction:column;gap:8px}.lrow{display:grid;grid-template-columns:36px minmax(0,1fr) 28px;gap:6px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}.lrow .sw{width:36px;height:36px;border:0;background:transparent!important;padding:0!important;display:grid;place-items:center;cursor:pointer;box-shadow:none}.lrow .sw svg{width:34px;height:30px}.lin{display:flex;flex-direction:column;gap:4px;min-width:0}.lin input{width:100%;min-width:0;height:32px;padding:0 8px;font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}.lin input[data-lu]{font-size:12px;color:var(--mute)}.lmv{display:flex;flex-direction:column;gap:4px}.lrow .mv,.lrow .del{width:28px;height:28px;border:0;border-radius:50%;display:grid;place-items:center;padding:0!important}.lrow .mv{background:var(--line);color:var(--ink)}.lrow .mv:disabled{opacity:.35}.lrow .del{background:var(--out);color:#fff}.lrow .ico{width:16px;height:16px}
 .fold .del{position:absolute;top:0;right:4px;width:26px;height:26px;border:0;border-radius:50%;background:var(--out);color:#fff;font-size:15px}
 .lhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .lhead h2{margin:0}
@@ -496,17 +497,18 @@ const FIX=[
  {name:'귤탱 북마크',url:'https://claude.ai/artifact/WAVhipyEpSNFAzCYu8DEK9',c:'#e2b763'},
  {name:'귤탱 커미션',url:'https://claude.ai/artifact/Gtkx1csVQZe8Vf9vMoSSsD',c:'#9a86b8'},
  {name:'깃허브 사이트',url:'https://gyultaeng9780.github.io/',c:'#a3a3ac'}];
+const LC0='#bbbbc3',LPAL=['#383840','#e2b763','#9a86b8','#a3a3ac','#bbbbc3','#d98b6a','#7fa3c0','#8fb08a'];
 const FIX0=[['노션 워크페이스 가격',39600,'필수'],['어도비',27500,'필수'],['보험1',19530,'필수'],['보험2',34350,'필수'],['네이버플러스',11000,'필수'],['넷플릭스',17000,'OTT'],['라프텔',9900,'OTT'],['웨이브',10900,'OTT'],['유튜브',14900,'OTT'],['왓챠',7900,'OTT'],['디스코드 니트로',9800,'놀기']].map((f,i)=>({id:'f'+i,name:f[0],amt:f[1],tag:f[2]}));
 let S={days:{},links:[]},col=null,type='out',editL=false,editF=false,migrated=false;
 const now=new Date();let sel=K(now),vm=new Date(now.getFullYear(),now.getMonth(),1);
 const LS='gyul_diary_v1';
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&j.days)S=j}catch(e){}
 const TAG0=[['커미션','#e8b04a'],['개인 그림','#9b87c9'],['수업','#5f8fd1'],['운동','#5fae7d'],['약속','#d9776a']].map((t,i)=>({id:'t'+i,name:t[0],color:t[1]}));
-const norm=()=>{if(!S.cats||!Array.isArray(S.cats.out))S.cats={out:[...CATS.out],in:[...CATS.in]};if(!Array.isArray(S.tags))S.tags=TAG0.map(t=>({...t}));if(!Array.isArray(S.fixed))S.fixed=FIX0.map(f=>({...f}));if(!Array.isArray(S.comm))S.comm=[]};norm();
+const norm=()=>{if(!S.cats||!Array.isArray(S.cats.out))S.cats={out:[...CATS.out],in:[...CATS.in]};if(!Array.isArray(S.tags))S.tags=TAG0.map(t=>({...t}));if(!Array.isArray(S.fixed))S.fixed=FIX0.map(f=>({...f}));if(!Array.isArray(S.comm))S.comm=[];if(!Array.isArray(S.links))S.links=[];if(S.lv!==2){S.links=FIX.map(l=>({...l})).concat(S.links.map(l=>({c:LC0,...l})));S.lv=2;return true}return false};norm();
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const timers={};
 function save(k,now){lsSave();if(!col)return;clearTimeout(timers[k]);const go=()=>{try{
- if(k==='settings'){col.doc(k).set({links:S.links,fixed:S.fixed,tags:S.tags,cats:S.cats});return}
+ if(k==='settings'){col.doc(k).set({lv:S.lv,links:S.links,fixed:S.fixed,tags:S.tags,cats:S.cats});return}
  if(k==='comm'){col.doc(k).set({list:S.comm});return}
  const v=S.days[k];if(!v||(!v.memo&&!v.mood&&!(v.items||[]).length&&!(v.acts||[]).length))col.doc(k).delete();else col.doc(k).set(v)}catch(e){}};
  now?go():timers[k]=setTimeout(go,700)}
@@ -535,8 +537,9 @@ function renderDay(remote){const d=new Date(sel+'T00:00'),v=S.days[sel]||{memo:'
  const o=sum(v,'out'),n=sum(v,'in');$('#dTot').innerHTML=$('#cTot').innerHTML=`<span>지출 <b class="amt out">${won(o)}</b></span><span>수입 <b class="amt in">${won(n)}</b></span>`}
 function renderCat(){$('#cat').innerHTML=S.cats[type].map(c=>`<option>${esc(c)}</option>`).join('');renderCatMgr();
  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===type))}
-function renderLinks(){const all=FIX.map(l=>({...l,fix:1})).concat(S.links.map((l,i)=>({...l,i,c:'#bbbbc3'})));
- $('#links').innerHTML=all.map(l=>`<a class="fold" href="${/^https:\/\//.test(l.url)?esc(l.url):'#'}" target="_blank" rel="noopener"><svg style="color:${l.c}"><use href="#fd"/></svg><span>${esc(l.name)}</span>${editL&&!l.fix?`<button class="del c" data-i="${l.i}" aria-label="삭제"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`:''}</a>`).join('');
+function renderLinks(){const L=$('#links');L.classList.toggle('ed',editL);
+ if(editL)L.innerHTML=S.links.map((l,i)=>`<div class="lrow"><button type="button" class="sw c" data-sw="${i}" aria-label="색 바꾸기"><svg style="color:${l.c||LC0}"><use href="#fd"/></svg></button><span class="lin"><input data-ln="${i}" value="${esc(l.name)}" placeholder="이름"><input data-lu="${i}" value="${esc(l.url)}" placeholder="https://"></span><span class="lmv"><button type="button" class="mv c" data-up="${i}" aria-label="위로"${i?'':' disabled'}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="del c" data-i="${i}" aria-label="삭제"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>`).join('');
+ else L.innerHTML=S.links.map(l=>`<a class="fold" href="${/^https:\/\//.test(l.url)?esc(l.url):'#'}" target="_blank" rel="noopener"><svg style="color:${l.c||LC0}"><use href="#fd"/></svg><span>${esc(l.name)}</span></a>`).join('');
  $('#addL').hidden=!editL;$('#editL').textContent=editL?'완료':'편집'}
 function renderStats(){const y=vm.getFullYear(),mo=vm.getMonth(),dim=new Date(y,mo+1,0).getDate(),pre=y+'-'+pad(mo+1)+'-';
  $('#sTitle').textContent=y+'년 '+(mo+1)+'월 통계';
@@ -678,8 +681,11 @@ $('#fForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName')
 $('#cForm').addEventListener('submit',e=>{e.preventDefault();const a=Number($('#cAmt').value.replace(/\D/g,'')),d=$('#cDate').value;if(!a||!d){$('#cAmt').focus();return}S.comm.push({id:Date.now().toString(36),date:d,name:$('#cName').value.trim()||'커미션',type:$('#cType').value,amt:a});$('#cName').value=$('#cAmt').value='';save('comm',1);renderComm();renderStats()});
 $('#cList').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b)return;S.comm=S.comm.filter(c=>c.id!==b.dataset.ci);save('comm',1);renderComm();renderStats()});
 $('#editL').onclick=()=>{editL=!editL;renderLinks()};
-$('#links').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;e.preventDefault();S.links.splice(+b.dataset.i,1);save('settings',1);renderLinks()});
-$('#addL').addEventListener('submit',e=>{e.preventDefault();let u=$('#lUrl').value.trim();const n=$('#lName').value.trim();if(!n||!u)return;if(!/^https?:\/\//.test(u))u='https://'+u;u=u.replace(/^http:/,'https:');S.links.push({name:n,url:u});$('#lName').value='';$('#lUrl').value='';save('settings',1);renderLinks()});
+$('#links').addEventListener('click',e=>{const b=e.target.closest('.del,.sw,.mv');if(!b)return;e.preventDefault();const L=S.links;
+ if(b.matches('.del'))L.splice(+b.dataset.i,1);else if(b.matches('.sw')){const l=L[+b.dataset.sw];l.c=LPAL[(LPAL.indexOf(l.c)+1)%LPAL.length]}else{const k=+b.dataset.up;if(k>0)[L[k-1],L[k]]=[L[k],L[k-1]]}
+ save('settings',1);lsSave();renderLinks()});
+$('#links').addEventListener('change',e=>{const t=e.target;if(t.dataset.ln!=null){const v=t.value.trim();if(v)S.links[+t.dataset.ln].name=v;else t.value=S.links[+t.dataset.ln].name}else if(t.dataset.lu!=null){let u=t.value.trim();if(!u){t.value=S.links[+t.dataset.lu].url;return}if(!/^https?:\/\//.test(u))u='https://'+u;u=u.replace(/^http:/,'https:');S.links[+t.dataset.lu].url=u;t.value=u}else return;save('settings',1);lsSave()});
+$('#addL').addEventListener('submit',e=>{e.preventDefault();let u=$('#lUrl').value.trim();const n=$('#lName').value.trim();if(!n||!u)return;if(!/^https?:\/\//.test(u))u='https://'+u;u=u.replace(/^http:/,'https:');S.links.push({name:n,url:u,c:LC0});$('#lName').value='';$('#lUrl').value='';save('settings',1);renderLinks()});
 
 let last={};
 function tick(){const d=new Date(),v={hh:pad(d.getHours()),mm:pad(d.getMinutes()),ss:pad(d.getSeconds())};
@@ -705,9 +711,9 @@ const docsOf=s=>{const a=s?.docs||(Array.isArray(s)?s:[]);return a.map(d=>({id:d
   try{db.doc('pub/weather').onSnapshot(s=>{const w=typeof s?.data==='function'?s.data():s?.data;if(w&&w.current&&w.daily&&!wOK){wOK=true;showW(w)}},()=>{})}catch(e){}
   const id=await u.id();col=db.collection('data/users/'+id);
   col.onSnapshot(s=>{clearTimeout(to);const days={};let links=S.links,any=false;
-   let fixed=null,comm=null;for(const d of docsOf(s)){any=true;if(d.id==='settings'){links=(d.data&&d.data.links)||[];fixed=d.data&&d.data.fixed}else if(d.id==='comm')comm=d.data&&d.data.list;else if(d.data)days[d.id]=d.data}
+   let fixed=null,comm=null;for(const d of docsOf(s)){any=true;if(d.id==='settings'){links=(d.data&&d.data.links)||[];S.lv=d.data&&d.data.lv;fixed=d.data&&d.data.fixed}else if(d.id==='comm')comm=d.data&&d.data.list;else if(d.data)days[d.id]=d.data}
    if(!any&&!migrated&&(Object.keys(S.days).length||S.links.length)){migrated=true;for(const k in S.days)save(k,1);save('settings',1);save('comm',1);setSync('계정에 저장됨');return}
-   migrated=true;S.days=days;S.links=links;if(Array.isArray(fixed))S.fixed=fixed;if(Array.isArray(comm))S.comm=comm;norm();lsSave();renderAll(true);setSync('계정에 저장됨')},()=>{clearTimeout(to);setSync('이 브라우저에 저장')});
+   migrated=true;S.days=days;S.links=links;if(Array.isArray(fixed))S.fixed=fixed;if(Array.isArray(comm))S.comm=comm;if(norm())save('settings',1);lsSave();renderAll(true);setSync('계정에 저장됨')},()=>{clearTimeout(to);setSync('이 브라우저에 저장')});
  }catch(e){clearTimeout(to)}})();
 /* Firebase: 구글 로그인 + Firestore(서울) 저장 */
 (()=>{if(!window.firebase)return;
@@ -722,10 +728,10 @@ const docsOf=s=>{const a=s?.docs||(Array.isArray(s)?s:[]);return a.map(d=>({id:d
   try{const [ds,ms]=await Promise.all([base.collection('days').get(),base.collection('meta').get()]);
    col={doc:k=>({set:v=>ref(uid,k).set(v).catch(()=>setSync('저장 실패 — 다시 시도해 주세요')),delete:()=>ref(uid,k).delete().catch(()=>{})})};
    if(ds.empty&&ms.empty){for(const k in S.days)save(k,1);save('settings',1);save('comm',1)}
-   else{const LD=S.days,LC=S.comm||[],LT=S.tags,LK=S.cats;const d={};ds.forEach(x=>d[x.id]=x.data());const up=[];for(const k in LD)if(!d[k]&&has(LD[k])){d[k]=LD[k];up.push(k)}S.days=d;ms.forEach(x=>{const v=x.data();if(x.id==='settings'){S.links=v.links||[];if(Array.isArray(v.fixed))S.fixed=v.fixed;if(Array.isArray(v.tags))S.tags=v.tags;if(v.cats&&Array.isArray(v.cats.out))S.cats=v.cats}if(x.id==='comm')S.comm=v.list||[]});norm();up.forEach(k=>save(k,1));const ids=new Set(S.comm.map(c=>c.id)),addC=LC.filter(c=>!ids.has(c.id));if(addC.length){S.comm=S.comm.concat(addC);save('comm',1)}let ch=false;(LT||[]).forEach(t=>{if(!S.tags.some(x=>x.id===t.id)){S.tags.push(t);ch=true}});if(LK)['out','in'].forEach(t=>(LK[t]||[]).forEach(c=>{if(!S.cats[t].includes(c)){S.cats[t].push(c);ch=true}}));if(ch)save('settings',1);lsSave();renderAll(true)}
+   else{const LD=S.days,LC=S.comm||[],LT=S.tags,LK=S.cats;const d={};ds.forEach(x=>d[x.id]=x.data());const up=[];for(const k in LD)if(!d[k]&&has(LD[k])){d[k]=LD[k];up.push(k)}S.days=d;ms.forEach(x=>{const v=x.data();if(x.id==='settings'){S.links=v.links||[];S.lv=v.lv;if(Array.isArray(v.fixed))S.fixed=v.fixed;if(Array.isArray(v.tags))S.tags=v.tags;if(v.cats&&Array.isArray(v.cats.out))S.cats=v.cats}if(x.id==='comm')S.comm=v.list||[]});let ch=norm();up.forEach(k=>save(k,1));const ids=new Set(S.comm.map(c=>c.id)),addC=LC.filter(c=>!ids.has(c.id));if(addC.length){S.comm=S.comm.concat(addC);save('comm',1)}(LT||[]).forEach(t=>{if(!S.tags.some(x=>x.id===t.id)){S.tags.push(t);ch=true}});if(LK)['out','in'].forEach(t=>(LK[t]||[]).forEach(c=>{if(!S.cats[t].includes(c)){S.cats[t].push(c);ch=true}}));if(ch)save('settings',1);lsSave();renderAll(true)}
    setSync('구글 계정에 저장됨');
    unsub.push(base.collection('days').onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;const d={};s.forEach(x=>d[x.id]=x.data());S.days=d;lsSave();renderAll(true)}));
-   unsub.push(base.collection('meta').onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;s.forEach(x=>{const v=x.data();if(x.id==='settings'){S.links=v.links||[];if(Array.isArray(v.fixed))S.fixed=v.fixed;if(Array.isArray(v.tags))S.tags=v.tags;if(v.cats&&Array.isArray(v.cats.out))S.cats=v.cats}if(x.id==='comm')S.comm=v.list||[]});norm();lsSave();renderAll(true)}));
+   unsub.push(base.collection('meta').onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;s.forEach(x=>{const v=x.data();if(x.id==='settings'){S.links=v.links||[];S.lv=v.lv;if(Array.isArray(v.fixed))S.fixed=v.fixed;if(Array.isArray(v.tags))S.tags=v.tags;if(v.cats&&Array.isArray(v.cats.out))S.cats=v.cats}if(x.id==='comm')S.comm=v.list||[]});if(norm())save('settings',1);lsSave();renderAll(true)}));
   }catch(e){col=null;setSync(e.code==='permission-denied'?'이 계정은 저장 권한이 없어요':'연결 실패 — 이 브라우저에 저장 중')}
  });
 })();
