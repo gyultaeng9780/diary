@@ -110,7 +110,7 @@ textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line
 .hk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .hk div{background:var(--card);border-radius:10px;padding:10px;text-align:center}
 .hk small{display:block;font-size:13px;color:var(--mute)}.hk b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.hb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk{margin:0 0 22px}.htags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.ht{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:13px;font-weight:700;max-width:100%}.ht i{flex:none;width:8px;height:8px;border-radius:50%}.ht em{font-style:normal;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}.ht.dn{opacity:.55;text-decoration:line-through}.ht0{font-size:13px;color:var(--mute)}.hb a{text-decoration:none;height:44px}
+.hb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk{margin:0 0 22px}.lhead .wsub{font-size:12.5px;opacity:.9;white-space:nowrap}.hdd.dday{margin:0;border:0;padding:0;background:none}.hdd.dday ul{grid-template-columns:1fr}.gr{display:grid;grid-template-columns:repeat(7,28px);gap:6px;justify-content:center}.gr b{font-size:11px;text-align:center;color:var(--mute);font-weight:700}.gr i,.gr button{width:28px;height:28px;border-radius:6px;background:var(--line);border:0;padding:0}.gr button{cursor:pointer}.gr i.x{background:none}.gr .l1,.glg .l1{background:color-mix(in srgb,var(--g) 35%,var(--line))}.gr .l2,.glg .l2{background:color-mix(in srgb,var(--g) 65%,var(--line))}.gr .l3,.glg .l3{background:var(--g)}.gr .t{outline:2px solid var(--ink);outline-offset:1px}.glg{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--mute);margin-top:10px}.glg i{width:11px;height:11px;border-radius:3px}.htags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.ht{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:13px;font-weight:700;max-width:100%}.ht i{flex:none;width:8px;height:8px;border-radius:50%}.ht em{font-style:normal;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}.ht.dn{opacity:.55;text-decoration:line-through}.ht0{font-size:13px;color:var(--mute)}.hb a{text-decoration:none;height:44px}
 .hb .tb{background:var(--card);color:var(--ink);font-weight:700;font-size:15px}
 .mlist{display:grid;gap:10px;max-height:560px;overflow:auto}
 .mday{background:var(--paper);border-radius:10px;padding:10px 12px;border:0;text-align:left;width:100%}
@@ -377,6 +377,7 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
         <div class="htags" id="hTags"></div>
         <div class="hb"><a class="add c" href="#calendar" data-go data-dlg>일기 쓰기</a><a class="tb c" href="#calendar" data-go>캘린더 보기</a></div>
       </section>
+      <section class="card soft"><div class="lhead"><h2>다가오는 D-day</h2></div><div class="dday hdd" id="hDday"></div></section>
     </div>
     <div class="col">
       <section class="card soft">
@@ -388,6 +389,7 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
           <button class="add c">링크 추가</button>
         </form>
       </section>
+      <section class="card soft"><div class="lhead"><h2 id="gTitle">기록 잔디</h2><span class="wsub" id="gSub"></span></div><div class="gr" id="grass"></div><div class="glg">적음 <i class="l1"></i><i class="l2"></i><i class="l3"></i> 많음</div></section>
     </div>
   </div>
   </main>
@@ -563,15 +565,23 @@ function renderBig(){document.querySelectorAll('.bt').forEach(e=>e.textContent=t
     lanes+=`<span class="hl${st?' hs':''}${en?' he':''}${lb?' lb':''}" style="--hc:${o.e.c}" title="${esc(o.e.name)}">${lb?esc(o.e.name):'&nbsp;'}</span>`}
    ev.forEach(o=>{if(o.l>=MAX&&o.c0<=ci&&o.c1>=ci)hid++});
    html+=`<button class="${d.getMonth()!==vm.getMonth()?'o ':''}${k===tk?'t ':''}${k===sel?'s':''}" data-k="${k}"><span class="n"><span>${d.getDate()}</span></span>${nl?`<span class="evs">${lanes}</span>`:''}${hid?`<span class="more">+${hid}</span>`:''}<span class="m">${esc(v?.short||(v?.memo||'').split('\n')[0])}</span>${(v?.acts||[]).length?`<span class="ad">${v.acts.slice(0,6).map(a=>`<i style="background:${tagCol2(a.tag)}"></i>`).join('')}${v.acts.length>6?'<b>+'+(v.acts.length-6)+'</b>':''}</span>`:''}</button>`})}
- $('#big').innerHTML=html;renderEv();renderDday()}
+ $('#big').innerHTML=html;renderEv();renderDday();renderGrass()}
+function renderGrass(){const G=$('#grass');if(!G)return;const t=new Date(),y=t.getFullYear(),m=t.getMonth(),last=new Date(y,m+1,0).getDate(),off=new Date(y,m,1).getDay(),td=t.getDate();
+ const sc=k=>{const v=S.days[k];if(!v)return 0;return (v.memo?1:0)+(v.short?1:0)+(v.dream?1:0)+(v.acts||[]).length};
+ let n=0,h=WD.map(w=>`<b>${w}</b>`).join('');for(let i=0;i<off;i++)h+='<i class="x"></i>';
+ for(let d=1;d<=last;d++){const k=K(new Date(y,m,d)),c=sc(k),lv=c>=4?3:c>=2?2:c?1:0;if(c)n++;h+=`<button class="l${lv}${d===td?' t':''}" data-gk="${k}" title="${m+1}/${d}${c?' · 기록 '+c:''}" aria-label="${m+1}월 ${d}일"></button>`}
+ let st=0;const dd=new Date(t);if(!sc(K(dd)))dd.setDate(dd.getDate()-1);while(sc(K(dd))){st++;dd.setDate(dd.getDate()-1)}
+ G.innerHTML=h;$('#gTitle').textContent=(m+1)+'월 잔디';$('#gSub').textContent=`${n}일 기록${st?' · 연속 '+st+'일':''}`}
 function renderDday(){const B=$('#dday');if(!B)return;const t0=new Date();t0.setHours(0,0,0,0);const tk=K(t0);
  const dn=k=>{const[y,m,d]=k.split('-').map(Number);return Math.round((new Date(y,m-1,d)-t0)/864e5)};
  const f=d=>{const[,mm,dd]=d.split('-');return +mm+'/'+ +dd};
  const L=(S.events||[]).filter(e=>e.e>=tk).sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:a.e<b.e?-1:1);
+ const H=$('#hDday');if(H)H.innerHTML=L.length?'<ul>'+L.slice(0,3).map(ddLi).join('')+'</ul>':'<p class="ht0" style="text-align:center;margin:4px 0">다가오는 기간 일정이 없어요</p>';
  if(!L.length){B.hidden=true;return}B.hidden=false;
- B.innerHTML='<h3>기간 일정 D-day</h3><ul>'+L.map(e=>{const n=dn(e.s);let tag,on=0;
+ B.innerHTML='<h3>기간 일정 D-day</h3><ul>'+L.map(ddLi).join('')+'</ul>'}
+function ddLi(e){const t0=new Date();t0.setHours(0,0,0,0);const dn=k=>{const[y,m,d]=k.split('-').map(Number);return Math.round((new Date(y,m-1,d)-t0)/864e5)};const f=d=>{const[,mm,dd]=d.split('-');return +mm+'/'+ +dd};return [e].map(e=>{const n=dn(e.s);let tag,on=0;
   let cl='';if(n>0)tag='D-'+n;else if(n===0)tag='D-DAY',on=1,cl=' dd';else{const r=dn(e.e);tag=r===0?'오늘 끝':'진행 중';on=1;cl=' k'}
-  return `<li><span class="db${on?' on':''}${cl}">${tag}</span><span class="en" style="--hc:${e.c}">${esc(e.name)}</span><span class="er">${f(e.s)}${e.e!==e.s?' ~ '+f(e.e):''}</span></li>`}).join('')+'</ul>'}
+  return `<li><span class="db${on?' on':''}${cl}">${tag}</span><span class="en" style="--hc:${e.c}">${esc(e.name)}</span><span class="er">${f(e.s)}${e.e!==e.s?' ~ '+f(e.e):''}</span></li>`})[0]}
 const EVC=['#ffd84d','#ff9ec4','#9be37a','#7ec8ff','#c3a6ff','#ffb169'];let evc=EVC[0];
 function renderEv(){const L=$('#evList');if(!L)return;
  $('#evC').innerHTML=EVC.map(c=>`<button type="button" class="${c===evc?'on':''}" data-c="${c}" style="background:${c}" aria-label="색"></button>`).join('');
@@ -754,6 +764,7 @@ $('#editL').onclick=()=>{editL=!editL;renderLinks()};
 $('#links').addEventListener('click',e=>{const b=e.target.closest('.del,.sw,.mv');if(!b)return;e.preventDefault();const L=S.links;
  if(b.matches('.del'))L.splice(+b.dataset.i,1);else if(b.matches('.sw')){const l=L[+b.dataset.sw];l.c=LPAL[(LPAL.indexOf(l.c)+1)%LPAL.length]}else{const k=+b.dataset.up;if(k>0)[L[k-1],L[k]]=[L[k],L[k-1]]}
  save('settings',1);lsSave();renderLinks()});
+$('#grass').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(b)openDlg(b.dataset.gk)});
 $('#evC').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;evc=b.dataset.c;renderEv()});
 $('#evForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#evName').value.trim();let a=$('#evS').value,b=$('#evE').value||a;if(!n||!a)return;if(b<a)[a,b]=[b,a];
  S.events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,s:a,e:b,c:evc});$('#evName').value='';save('settings',1);renderBig()});
