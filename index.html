@@ -110,7 +110,7 @@ textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line
 .hk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .hk div{background:var(--card);border-radius:10px;padding:10px;text-align:center}
 .hk small{display:block;font-size:13px;color:var(--mute)}.hk b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.hb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hb a{text-decoration:none;height:44px}
+.hb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk{margin:0 0 22px}.htags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.ht{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:13px;font-weight:700;max-width:100%}.ht i{flex:none;width:8px;height:8px;border-radius:50%}.ht em{font-style:normal;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}.ht.dn{opacity:.55;text-decoration:line-through}.ht0{font-size:13px;color:var(--mute)}.hb a{text-decoration:none;height:44px}
 .hb .tb{background:var(--card);color:var(--ink);font-weight:700;font-size:15px}
 .mlist{display:grid;gap:10px;max-height:560px;overflow:auto}
 .mday{background:var(--paper);border-radius:10px;padding:10px 12px;border:0;text-align:left;width:100%}
@@ -374,8 +374,8 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
       <section class="card paper" style="border:1px solid var(--line)">
         <div class="dayhead"><h2 id="hTitle"></h2><span class="sync" id="hMood"></span></div>
         <p class="hmemo" id="hMemo"></p>
-        <div class="hk" id="hK"></div>
-        <div class="hb"><a class="add c" href="#calendar" data-go data-dlg>일기 쓰기</a><a class="tb c" href="#money" data-go>가계부 쓰기</a></div>
+        <div class="htags" id="hTags"></div>
+        <div class="hb"><a class="add c" href="#calendar" data-go data-dlg>일기 쓰기</a><a class="tb c" href="#calendar" data-go>캘린더 보기</a></div>
       </section>
     </div>
     <div class="col">
@@ -423,6 +423,7 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
   </main>
 
   <main class="page" data-p="money" hidden>
+  <div class="hk mk" id="mK"></div>
   <section class="card lcard">
       <div class="navrow"><button class="ib c mprev" aria-label="이전 달"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(.75 0)"/></svg></button><h2 class="bt" style="margin:0"></h2><button class="ib c mnext" aria-label="다음 달"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.75 0)"/></svg></button></div>
       <div class="tot lsum" id="mTot"></div>
@@ -611,7 +612,9 @@ function renderHome(){const k=K(new Date()),v=S.days[k],d=new Date(),mo=MOODS.fi
  $('#hTitle').textContent='오늘 · '+(d.getMonth()+1)+'월 '+d.getDate()+'일';$('#hMood').textContent=mo?'기분 '+mo[1]:'';
  $('#hMemo').textContent=v?.memo||'아직 오늘 메모가 없어요';$('#hMemo').style.color=v?.memo?'':'var(--mute)';
  const pre=k.slice(0,8);let mo2=0;for(const x in S.days)if(x.startsWith(pre))mo2+=sum(S.days[x],'out');
- $('#hK').innerHTML=`<div><small>오늘 지출</small><b class="amt out">${won(sum(v,'out'))}</b></div><div><small>오늘 수입</small><b class="amt in">${won(sum(v,'in'))}</b></div><div><small>이번 달 지출</small><b>${won(mo2)}</b></div>`}
+ const tn=id=>(S.tags.find(t=>t.id===id)||{}).name||'태그';const A=v?.acts||[];
+ $('#hTags').innerHTML=A.length?A.map(a=>`<span class="ht${a.done?' dn':''}"><i style="background:${tagCol2(a.tag)}"></i>${esc(tn(a.tag))}${a.detail?`<em>${esc(a.detail)}</em>`:''}</span>`).join(''):'<span class="ht0">오늘 일정 태그가 없어요</span>';
+ if($('#mK'))$('#mK').innerHTML=`<div><small>오늘 지출</small><b class="amt out">${won(sum(v,'out'))}</b></div><div><small>오늘 수입</small><b class="amt in">${won(sum(v,'in'))}</b></div><div><small>이번 달 지출</small><b>${won(mo2)}</b></div>`}
 function renderMList(){const pre=vm.getFullYear()+'-'+pad(vm.getMonth()+1)+'-';const ks=Object.keys(S.days).filter(k=>k.startsWith(pre)&&(S.days[k].items||[]).length).sort().reverse();
  let o=0,n=0;ks.forEach(k=>{o+=sum(S.days[k],'out');n+=sum(S.days[k],'in')});
  $('#mTot').innerHTML=`<span>지출 <b class="amt out">${won(o)}</b></span><span>수입 <b class="amt in">${won(n)}</b></span>`;
