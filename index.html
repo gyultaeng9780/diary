@@ -246,7 +246,7 @@ html:not(.day) .boxes::before{background-image:url("data:image/svg+xml,%3Csvg%20
 @media(max-width:760px){.boxes::before,.boxes::after{width:11px!important;height:11px!important;margin-top:-5.5px!important}.boxes::before{left:13px!important}.boxes::after{right:13px!important}}
 
 .cform{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 74px minmax(0,1fr) auto;gap:6px;margin-bottom:8px}
-.fform{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) auto;gap:6px;margin-top:10px}
+.fform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:10px}
 .cform input,.cform select,.fform input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 10px;font-size:16px;width:100%}
 .citem{grid-template-columns:52px minmax(0,1fr) auto auto auto!important}.citem .d{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .fx{list-style:none;margin:0;padding:0}.fform[hidden]{display:none!important}
@@ -254,15 +254,15 @@ html:not(.day) .boxes::before{background-image:url("data:image/svg+xml,%3Csvg%20
 .sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .15s}
 .sw.on{background:var(--g)}.sw.on i{left:17px}html:not(.day) .sw:not(.on){background:#5a5b67}
 .fx li.off .nm,.fx li.off .am,.fx li.off .ftag{opacity:.4}.fx li.off .am{text-decoration:line-through}.fx li.off .ring{opacity:.25}.card>.lhead .sync{color:#efeff5;font-weight:700}
-.fx li{display:grid;grid-template-columns:38px minmax(0,1fr) auto 24px 62px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-.fx li.ed{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) 32px}
+.fx li{display:grid;grid-template-columns:14px 38px minmax(0,1fr) auto 24px 62px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fx li.ed{grid-template-columns:14px minmax(0,1fr) minmax(0,1fr) 52px 32px;row-gap:6px}.fx li.ed>.grip{grid-row:1/3}.fx li.ed [data-k=name]{grid-column:2/5;grid-row:1}.fx li.ed [data-k=amt]{grid-column:2;grid-row:2}.fx li.ed [data-k=tag]{grid-column:3;grid-row:2}.fx li.ed [data-k=day]{grid-column:4;grid-row:2}.fx li.ed>.x{grid-column:5;grid-row:1/3}#fForm .add{grid-column:1/-1}.fx .fdy{display:block;font-size:11.5px;font-weight:500;color:var(--mute);line-height:1.3;margin-top:1px}.fx li.ed input[data-k=day]{text-align:center;padding:0 4px}
 .fx li input{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 8px;font-size:15px;width:100%}
 .fx .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fx .am{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ring{width:22px;height:22px;display:block}
 .ftag{height:26px;border-radius:6px;font-size:13px;font-weight:700;color:#363641;justify-self:end;padding:0 9px}
 .ftags{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
-@media(max-width:760px){.cform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cform .add,.fform .add{grid-column:1/-1}.fform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fform #fTag{grid-column:1/-1}}
+@media(max-width:760px){.cform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cform .add,.fform .add{grid-column:1/-1}.fform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .wk small{white-space:nowrap;font-size:12px;letter-spacing:-.2px}
 .hr .tb{background:var(--paper);border:1px solid var(--line);height:40px;font-weight:700}.hr .tb[hidden]{display:none!important}
 
@@ -303,7 +303,7 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
 .tagadd button i,.tmgr i{width:10px;height:10px;border-radius:50%;display:block}
 .tmgr{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
 .tmgr[hidden]{display:none!important}
-.tmgr .row{display:grid;grid-template-columns:auto minmax(0,1fr) 32px;gap:8px;align-items:center}
+.tmgr .row{display:grid;grid-template-columns:14px auto minmax(0,1fr) 32px;gap:8px;align-items:center}
 .tmgr input{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 10px;font-size:15px;width:100%}
 .sw8{display:flex;gap:4px}.sw8 button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;padding:0}.sw8 button.on{border-color:var(--ink)}
 .big .ad{display:flex;flex-wrap:wrap;gap:3px;align-items:center}.big .ad i{width:8px;height:8px;border-radius:50%}.big .ad b{font-size:10px;color:var(--mute)}
@@ -312,7 +312,7 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
 #tstat .tsr{display:grid;grid-template-columns:96px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
 #tstat .tr{height:14px;background:var(--paper);border-radius:7px;overflow:hidden}#tstat .tr i{display:block;height:100%;border-radius:7px}
 #tstat .v{text-align:right;font-weight:700;white-space:nowrap}
-@media(max-width:600px){.tmgr .row{grid-template-columns:minmax(0,1fr) 32px}.tmgr .row .sw8{grid-column:1/-1}.tmgr .row span:empty{display:none}.acts li{grid-template-columns:28px auto minmax(0,1fr) 32px}#tstat .tsr{grid-template-columns:72px minmax(0,1fr) 90px}}
+@media(max-width:600px){.tmgr .row{grid-template-columns:14px minmax(0,1fr) 32px}.tmgr .row .sw8{grid-column:2/-1}.tmgr .row>.grip{grid-row:1/3;align-self:center}.tmgr .nr{grid-template-columns:minmax(0,1fr) 32px}.tmgr .nr>span{display:none}.tmgr .row span:empty{display:none}.acts li{grid-template-columns:28px auto minmax(0,1fr) 32px}#tstat .tsr{grid-template-columns:72px minmax(0,1fr) 90px}}
 
 /* 일기 창 정중앙 보정 (실제 사이트 측정) */
 .tagadd button{position:relative;padding:0 30px 0 31.2px!important;padding-bottom:calc(2px - 2*var(--tb))!important}.tagadd button i{position:absolute;left:13px;top:50%;margin-top:-5px}
@@ -330,6 +330,9 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
 .lcal .n{font-size:13px;font-weight:700}.lcal .t .n span{background:var(--g);color:#38383b;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
 .lcal .lo,.lcal .li{font-size:12px;font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.lcal .lo{color:var(--out)}.lcal .li{color:var(--in)}
 .lcal .short{display:none}
+.grip{display:flex;align-items:center;justify-content:center;width:14px;height:24px;color:var(--mute);opacity:.6;cursor:grab;touch-action:none}.grip svg{width:8px;height:13px}#tagadd [data-addt]{touch-action:none;cursor:grab}.drag{opacity:.55;outline:2px dashed var(--g);outline-offset:1px;border-radius:8px}
+.lcal .lf{display:flex;flex-direction:column;gap:2px;margin:1px 0 auto;min-width:0}.lcal .fc{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ink);min-width:0;white-space:nowrap}.lcal .fc i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--tc)}.lcal .fc .full{overflow:hidden;text-overflow:ellipsis;opacity:.8}.lcal .lf b{font-size:10px;color:var(--mute)}
+@media(max-width:760px){.lcal .lf{flex-direction:row;flex-wrap:wrap;gap:3px}.lcal .fc .full{display:none}}
 @media(max-width:760px){.lcal button{min-height:58px;padding:4px}.lcal .full{display:none}.lcal .short{display:inline}.lcal .lo,.lcal .li{font-size:11px}}
 .dfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.dfoot .tot{margin:0}
 .catmgr{border:1px solid var(--line);border-radius:12px;padding:12px;margin:4px 0 10px}.catmgr[hidden]{display:none!important}
@@ -460,7 +463,7 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
       <form class="fform" id="fForm" hidden>
         <input id="fName" placeholder="이름" aria-label="이름">
         <input id="fAmt" inputmode="numeric" placeholder="금액" aria-label="금액">
-        <input id="fTag" list="fTags" placeholder="속성" aria-label="속성"><datalist id="fTags"></datalist>
+        <input id="fDay" inputmode="numeric" maxlength="2" placeholder="결제일" aria-label="결제일"><input id="fTag" list="fTags" placeholder="속성" aria-label="속성"><datalist id="fTags"></datalist>
         <button class="add c">추가</button>
       </form>
       <div class="tot" id="fTot"></div>
@@ -615,13 +618,14 @@ function renderMList(){const pre=vm.getFullYear()+'-'+pad(vm.getMonth()+1)+'-';c
  $('#mlist').innerHTML=ks.length?ks.map(k=>{const v=S.days[k],d=new Date(k+'T00:00');return `<button class="mday" data-k="${k}"><header><span>${d.getDate()}일 ${WD[d.getDay()]}</span><span class="amt out">-${won(sum(v,'out'))}</span></header>${v.items.map(i=>`<p><span>${esc(i.cat)}${i.note?' · '+esc(i.note):''}</span><span class="amt ${i.t}">${i.t==='out'?'-':'+'}${won(i.amt)}</span></p>`).join('')}</button>`}).join(''):'<p class="empty" style="text-align:center">이 달의 가계부 기록이 없어요</p>'}
 const XI='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const TAGC={'필수':'#f4c6bf','OTT':'#c7c7cd','놀기':'#c9e4cf'},TAGX=['#f6dc9a','#cfdcf2','#e4d2ef','#f3d1e1'];
+const GRIP='<span class="grip" aria-hidden="true"><svg viewBox="0 0 10 16"><g fill="currentColor"><circle cx="3" cy="3" r="1.4"/><circle cx="7" cy="3" r="1.4"/><circle cx="3" cy="8" r="1.4"/><circle cx="7" cy="8" r="1.4"/><circle cx="3" cy="13" r="1.4"/><circle cx="7" cy="13" r="1.4"/></g></svg></span>';
 const tagCol=t=>TAGC[t]||TAGX[[...String(t)].reduce((a,c)=>a+c.charCodeAt(0),0)%TAGX.length];
 const ymOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);const fOn=(f,mk)=>!(f.off||[]).includes(mk);
 const fixedSum=mk=>S.fixed.filter(f=>fOn(f,mk)).reduce((a,f)=>a+f.amt,0);
 function renderFixed(){const mk=ymOf(vm),act=S.fixed.filter(f=>fOn(f,mk)),tot=act.reduce((a,f)=>a+f.amt,0)||1,mx=tot;
  $('#fTitle').textContent=(vm.getMonth()+1)+'월 고정지출';
- $('#fx').innerHTML=S.fixed.map((f,i)=>editF?`<li class="ed"><input data-i="${i}" data-k="name" value="${esc(f.name)}" aria-label="이름"><input data-i="${i}" data-k="amt" inputmode="numeric" value="${f.amt.toLocaleString('ko-KR')}" aria-label="금액"><input data-i="${i}" data-k="tag" list="fTags" value="${esc(f.tag)}" aria-label="속성"><button class="x c" data-fi="${i}" aria-label="삭제">${XI}</button></li>`
-  :`<li class="${fOn(f,mk)?'':'off'}"><button class="sw${fOn(f,mk)?' on':''}" data-sw="${i}" aria-label="${esc(f.name)} ${vm.getMonth()+1}월 결제 ${fOn(f,mk)?'끄기':'켜기'}" title="${vm.getMonth()+1}월 ${fOn(f,mk)?'결제함 · 눌러서 이번 달 쉬기':'쉬는 중 · 눌러서 다시 켜기'}"><i></i></button><span class="nm">${esc(f.name)}</span><span class="am">${won(f.amt)}</span>${fOn(f,mk)?ring(f.amt/mx):ring(0)}<span class="ftag c" style="background:${tagCol(f.tag)}">${esc(f.tag)}</span></li>`).join('')||'<li class="empty" style="display:block">고정지출이 없어요</li>';
+ $('#fx').innerHTML=S.fixed.map((f,i)=>editF?`<li class="ed">${GRIP}<input data-i="${i}" data-k="name" value="${esc(f.name)}" aria-label="이름"><input data-i="${i}" data-k="amt" inputmode="numeric" value="${f.amt.toLocaleString('ko-KR')}" aria-label="금액"><input data-i="${i}" data-k="day" inputmode="numeric" maxlength="2" value="${f.day||''}" placeholder="일" aria-label="결제일"><input data-i="${i}" data-k="tag" list="fTags" value="${esc(f.tag)}" aria-label="속성"><button class="x c" data-fi="${i}" aria-label="삭제">${XI}</button></li>`
+  :`<li class="${fOn(f,mk)?'':'off'}">${GRIP}<button class="sw${fOn(f,mk)?' on':''}" data-sw="${i}" aria-label="${esc(f.name)} ${vm.getMonth()+1}월 결제 ${fOn(f,mk)?'끄기':'켜기'}" title="${vm.getMonth()+1}월 ${fOn(f,mk)?'결제함 · 눌러서 이번 달 쉬기':'쉬는 중 · 눌러서 다시 켜기'}"><i></i></button><span class="nm">${esc(f.name)}${f.day?`<small class="fdy">매월 ${f.day}일 결제</small>`:''}</span><span class="am">${won(f.amt)}</span>${fOn(f,mk)?ring(f.amt/mx):ring(0)}<span class="ftag c" style="background:${tagCol(f.tag)}">${esc(f.tag)}</span></li>`).join('')||'<li class="empty" style="display:block">고정지출이 없어요</li>';
  const tags={};act.forEach(f=>tags[f.tag]=(tags[f.tag]||0)+f.amt);S.fixed.forEach(f=>tags[f.tag]=tags[f.tag]||0);
  $('#fTags').innerHTML=Object.keys(tags).map(t=>`<option value="${esc(t)}">`).join('');
  $('#fTot').innerHTML=`<div class="ftags">${Object.entries(tags).map(([t,v])=>`<span>${esc(t)} ${won(v)}</span>`).join('')}</div><span>${vm.getMonth()+1}월 <b class="amt out">${won(fixedSum(mk))}</b>${S.fixed.length-act.length?` <small style="color:var(--mute)">(${S.fixed.length-act.length}개 쉼)</small>`:''}</span>`;
@@ -651,7 +655,7 @@ function renderDlg(keep){if(!dk)return;const d=new Date(dk+'T00:00'),v=S.days[dk
  $('#acts').innerHTML=acts.length?acts.map(a=>`<li class="${a.done?'done':''}"><button class="ck c${a.done?' on':''}" data-ck="${esc(a.id)}" aria-label="완료 표시">${a.done?CKI:''}</button><span class="apill c" style="background:${tagCol2(a.tag)}">${esc(tagName(a.tag))}</span><input data-ad="${esc(a.id)}" value="${esc(a.detail||'')}" placeholder="세부 내용"><button class="x c" data-ax="${esc(a.id)}" aria-label="삭제">${XI}</button></li>`).join(''):'<li class="empty" style="display:block">아래 태그를 눌러 오늘 일정을 추가해 보세요</li>';
  $('#tagadd').innerHTML=S.tags.map(t=>`<button class="c" data-addt="${esc(t.id)}"><i style="background:${t.color}"></i>+ ${esc(t.name)}</button>`).join('');
  $('#tmgr').hidden=!tmOpen;$('#tagMgr').textContent=tmOpen?'완료':'태그 관리';
- if(tmOpen&&!(keep&&document.activeElement&&document.activeElement.closest('#tmgr')))$('#tmgr').innerHTML=S.tags.map((t,i)=>`<div class="row"><div class="sw8">${SWS.map(c=>`<button class="${c===t.color?'on':''}" style="background:${c}" data-tc="${i}" data-c="${c}" aria-label="색"></button>`).join('')}</div><input data-tn="${i}" value="${esc(t.name)}" aria-label="태그 이름"><button class="x c" data-tx="${i}" aria-label="태그 삭제">${XI}</button></div>`).join('')+`<div class="row"><span></span><input id="newTag" placeholder="새 태그 이름 입력 후 Enter"><button class="x c" id="newTagBtn" aria-label="추가">+</button></div>`}
+ if(tmOpen&&!(keep&&document.activeElement&&document.activeElement.closest('#tmgr')))$('#tmgr').innerHTML=S.tags.map((t,i)=>`<div class="row">${GRIP}<div class="sw8">${SWS.map(c=>`<button class="${c===t.color?'on':''}" style="background:${c}" data-tc="${i}" data-c="${c}" aria-label="색"></button>`).join('')}</div><input data-tn="${i}" value="${esc(t.name)}" aria-label="태그 이름"><button class="x c" data-tx="${i}" aria-label="태그 삭제">${XI}</button></div>`).join('')+`<div class="row nr"><span></span><span></span><input id="newTag" placeholder="새 태그 이름 입력 후 Enter"><button class="x c" id="newTagBtn" aria-label="추가">+</button></div>`}
 function dlgSave(){save(dk);renderMini();renderBig();renderStats();renderHome();if(dk===sel)renderDay(true)}
 $('#dClose').onclick=closeDlg;$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden)closeDlg()});
@@ -694,9 +698,9 @@ const addCat=()=>{const i=$('#newCat'),n=i&&i.value.trim();if(!n||S.cats[type].i
 $('#catmgr').addEventListener('click',e=>{const d=e.target.closest('[data-cd]');if(d){if(S.cats[type].length<=1)return;S.cats[type].splice(+d.dataset.cd,1);save('settings',1);renderCat()}if(e.target.closest('#newCatBtn'))addCat()});
 $('#catmgr').addEventListener('keydown',e=>{if(e.target.id==='newCat'&&e.key==='Enter'){e.preventDefault();addCat()}});
 const shortW=n=>n>=10000?(Math.round(n/1000)/10).toString().replace(/\.0$/,'')+'만':n.toLocaleString('ko-KR');
-function renderLcal(){const tk=K(new Date());let to=0,ti=0;
- $('#lcal').innerHTML=WD.map(w=>`<div class="w">${w}</div>`).join('')+cells(vm).map(d=>{const k=K(d),v=S.days[k],o=sum(v,'out'),i=sum(v,'in')+S.comm.filter(c=>c.date===k).reduce((a,c)=>a+c.amt,0);if(d.getMonth()===vm.getMonth()){to+=o;ti+=i}
-  return `<button class="${d.getMonth()!==vm.getMonth()?'o ':''}${k===tk?'t ':''}${k===sel?'s':''}" data-k="${k}"><span class="n"><span>${d.getDate()}</span></span>${o?`<span class="lo"><span class="full">-${o.toLocaleString('ko-KR')}</span><span class="short">-${shortW(o)}</span></span>`:''}${i?`<span class="li"><span class="full">+${i.toLocaleString('ko-KR')}</span><span class="short">+${shortW(i)}</span></span>`:''}</button>`}).join('');
+function renderLcal(){const tk=K(new Date());let to=0,ti=0;const mk=ymOf(vm),last=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();
+ $('#lcal').innerHTML=WD.map(w=>`<div class="w">${w}</div>`).join('')+cells(vm).map(d=>{const k=K(d),v=S.days[k],fx=d.getMonth()===vm.getMonth()?S.fixed.filter(f=>f.day&&fOn(f,mk)&&Math.min(f.day,last)===d.getDate()):[],o=sum(v,'out'),i=sum(v,'in')+S.comm.filter(c=>c.date===k).reduce((a,c)=>a+c.amt,0);if(d.getMonth()===vm.getMonth()){to+=o;ti+=i}
+  return `<button class="${d.getMonth()!==vm.getMonth()?'o ':''}${k===tk?'t ':''}${k===sel?'s':''}" data-k="${k}"><span class="n"><span>${d.getDate()}</span></span>${fx.length?`<span class="lf">${fx.slice(0,2).map(f=>`<span class="fc" style="--tc:${tagCol(f.tag)}" title="${esc(f.name)} ${won(f.amt)}"><i></i><span class="full">${esc(f.name)}</span></span>`).join('')}${fx.length>2?`<b>+${fx.length-2}</b>`:''}</span>`:''}${o?`<span class="lo"><span class="full">-${o.toLocaleString('ko-KR')}</span><span class="short">-${shortW(o)}</span></span>`:''}${i?`<span class="li"><span class="full">+${i.toLocaleString('ko-KR')}</span><span class="short">+${shortW(i)}</span></span>`:''}</button>`}).join('');
  $('#mTot').innerHTML=`<span>지출 <b class="amt out">${won(to)}</b></span><span>수입 <b class="amt in">${won(ti)}</b></span>`}
 $('#lcal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.k);if(innerWidth<1080)document.querySelector('[data-p="money"] .cal2').scrollIntoView({behavior:'smooth',block:'start'})});
 
@@ -726,9 +730,20 @@ $('#items').addEventListener('keydown',e=>{if(e.target.closest('[data-ni],[data-
 $('#items').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const v=day(sel);v.items=v.items.filter(i=>i.id!==b.dataset.id);save(sel,1);renderAll()});
 
 $('#editF').onclick=()=>{editF=!editF;renderFixed()};
-$('#fx').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;const f=S.fixed[+t.dataset.i];if(t.dataset.k==='amt'){f.amt=Number(t.value.replace(/\D/g,''))||0}else f[t.dataset.k]=t.value.trim()||f[t.dataset.k];save('settings',1);renderStats()});
-$('#fx').addEventListener('click',e=>{const w=e.target.closest('[data-sw]');if(w){const f=S.fixed[+w.dataset.sw],mk=ymOf(vm);f.off=f.off||[];f.off=f.off.includes(mk)?f.off.filter(x=>x!==mk):f.off.concat(mk);save('settings',1);renderFixed();renderStats();return}const b=e.target.closest('[data-fi]');if(!b)return;S.fixed.splice(+b.dataset.fi,1);save('settings',1);renderFixed();renderStats()});
-$('#fForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),a=Number($('#fAmt').value.replace(/\D/g,''));if(!n||!a)return;S.fixed.push({id:Date.now().toString(36),name:n,amt:a,tag:$('#fTag').value.trim()||'기타'});$('#fName').value=$('#fAmt').value=$('#fTag').value='';save('settings',1);renderFixed();renderStats()});
+function sortable(el,sel,arr,done){let st=null;
+ el.addEventListener('pointerdown',e=>{const it=e.target.closest(sel);if(!it||!el.contains(it))return;const g=e.target.closest('.grip');if(!g&&(e.pointerType!=='mouse'&&!it.matches('[data-addt]')||e.target.closest('input,textarea,.sw,.x,.sw8 button')))return;if(e.button>0)return;st={it,x:e.clientX,y:e.clientY,on:false}});
+ el.addEventListener('pointermove',e=>{if(!st)return;if(!st.on){if(Math.hypot(e.clientX-st.x,e.clientY-st.y)<6)return;st.on=true;st.items=[...el.querySelectorAll(sel)];st.from=st.items.indexOf(st.it);st.it.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}}
+  e.preventDefault();const u=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest(sel)).find(n=>n&&n!==st.it&&el.contains(n));
+  if(u){const r=u.getBoundingClientRect(),hz=getComputedStyle(el).display.includes('flex')&&getComputedStyle(el).flexDirection.startsWith('row');const aft=hz?e.clientX>r.left+r.width/2:e.clientY>r.top+r.height/2;u.parentNode.insertBefore(st.it,aft?u.nextSibling:u)}});
+ const end=()=>{if(!st)return;const o=st;st=null;if(!o.on)return;o.it.classList.remove('drag');const to=[...el.querySelectorAll(sel)].indexOf(o.it),A=arr();if(to>=0&&to!==o.from){const[m]=A.splice(o.from,1);A.splice(to,0,m)}el._dragT=Date.now();done()};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('click',e=>{if(Date.now()-(el._dragT||0)<350){e.stopPropagation();e.preventDefault()}},true)}
+sortable($('#fx'),'li:not(.empty)',()=>S.fixed,()=>{save('settings',1);renderFixed();renderStats();renderLcal()});
+sortable($('#tagadd'),'[data-addt]',()=>S.tags,()=>{save('settings',1);renderAll()});
+sortable($('#tmgr'),'.row:has([data-tn])',()=>S.tags,()=>{save('settings',1);renderAll()});
+$('#fx').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;const f=S.fixed[+t.dataset.i];if(t.dataset.k==='amt'){f.amt=Number(t.value.replace(/\D/g,''))||0}else if(t.dataset.k==='day'){const d=Math.min(31,Number(t.value.replace(/\D/g,''))||0);if(d)f.day=d;else delete f.day;t.value=d||''}else f[t.dataset.k]=t.value.trim()||f[t.dataset.k];save('settings',1);renderStats();renderLcal()});
+$('#fx').addEventListener('click',e=>{const w=e.target.closest('[data-sw]');if(w){const f=S.fixed[+w.dataset.sw],mk=ymOf(vm);f.off=f.off||[];f.off=f.off.includes(mk)?f.off.filter(x=>x!==mk):f.off.concat(mk);save('settings',1);renderFixed();renderStats();renderLcal();return}const b=e.target.closest('[data-fi]');if(!b)return;S.fixed.splice(+b.dataset.fi,1);save('settings',1);renderFixed();renderStats();renderLcal()});
+$('#fForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),a=Number($('#fAmt').value.replace(/\D/g,''));if(!n||!a)return;const fd=Math.min(31,Number($('#fDay').value.replace(/\D/g,''))||0);S.fixed.push({id:Date.now().toString(36),name:n,amt:a,tag:$('#fTag').value.trim()||'기타',...(fd?{day:fd}:{})});$('#fName').value=$('#fAmt').value=$('#fTag').value=$('#fDay').value='';save('settings',1);renderFixed();renderStats()});
 ['#fAmt','#cAmt'].forEach(s=>$(s).addEventListener('input',e=>{const n=e.target.value.replace(/\D/g,'');e.target.value=n?Number(n).toLocaleString('ko-KR'):''}));
 $('#cForm').addEventListener('submit',e=>{e.preventDefault();const a=Number($('#cAmt').value.replace(/\D/g,'')),d=$('#cDate').value;if(!a||!d){$('#cAmt').focus();return}S.comm.push({id:Date.now().toString(36),date:d,name:$('#cName').value.trim()||'커미션',type:$('#cType').value,amt:a});$('#cName').value=$('#cAmt').value='';save('comm',1);renderComm();renderStats()});
 $('#cList').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b)return;S.comm=S.comm.filter(c=>c.id!==b.dataset.ci);save('comm',1);renderComm();renderStats()});
