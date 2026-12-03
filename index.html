@@ -113,7 +113,7 @@ textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line
 .hb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 :root{--pk:#e8768a}
 .plg{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--mute);margin:-4px 0 10px}.plg span{display:flex;align-items:center;gap:6px}.plg i{width:14px;height:14px;border-radius:4px}.plg .a{background:color-mix(in srgb,var(--pk) 38%,transparent)}.plg .b{border:2px dashed var(--pk)}.plg .c{background:color-mix(in srgb,#7ec8ff 30%,transparent)}
-.pbig button.pd{background:color-mix(in srgb,var(--pk) 26%,transparent)}.pbig button.pp{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pk) 70%,transparent);background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--pk) 10%,transparent) 6px 12px)}.pbig button.pf{background:color-mix(in srgb,#7ec8ff 16%,transparent)}
+.pbig button.pd{background:color-mix(in srgb,var(--pk) 26%,transparent)!important}.pbig button.pp{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pk) 70%,transparent);background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--pk) 10%,transparent) 6px 12px)}.pbig button.pf{background:color-mix(in srgb,#7ec8ff 16%,transparent)}
 .pbig button.s{box-shadow:inset 0 0 0 2px var(--g)}
 .pbig .pm{display:flex;align-items:center;gap:3px;color:var(--pk)}.pbig .pm svg{width:16px;height:16px}.pbig .pm i{width:5px;height:5px;border-radius:50%;background:var(--pk)}.pbig .pn{font-size:11px;font-weight:700;color:color-mix(in srgb,var(--pk) 80%,var(--ink))}
 .pon{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:15px;font-weight:800;color:var(--ink);margin-bottom:14px}.pon.on{background:var(--pk);border-color:var(--pk);color:#fff}
@@ -509,8 +509,8 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
         <div class="pdet" id="pDet">
           <h3>양</h3><div class="seg" id="pFlow"><button type="button" class="c" data-v="1">적음</button><button type="button" class="c" data-v="2">보통</button><button type="button" class="c" data-v="3">많음</button></div>
           <h3>통증</h3><div class="seg" id="pPain"><button type="button" class="c" data-v="0">없음</button><button type="button" class="c" data-v="1">약함</button><button type="button" class="c" data-v="2">보통</button><button type="button" class="c" data-v="3">심함</button></div>
-          <h3>증상</h3><div class="psym" id="pSym"></div>
-          <input id="pMemo" class="smemo" maxlength="60" placeholder="메모 (예: 진통제 1알)">
+          
+          <input id="pMemo" class="smemo" style="margin-top:14px" maxlength="60" placeholder="메모 (예: 진통제 1알)">
         </div>
       </section>
       <section class="card soft">
@@ -835,7 +835,6 @@ function renderCycle(){const C=$('#pcal');if(!C)return;const P=pPeriods(),cs=cel
  const d=new Date(sel+'T00:00'),v=S.days[sel],p=v?.p;$('#pTitle').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`;
  $('#pOn').textContent=p?'기록됨 · 해제':'이 날 기록하기';$('#pOn').classList.toggle('on',!!p);$('#pDet').classList.toggle('off',!p);
  document.querySelectorAll('#pFlow button').forEach(b=>b.classList.toggle('on',!!p&&+b.dataset.v===p.flow));document.querySelectorAll('#pPain button').forEach(b=>b.classList.toggle('on',!!p&&+b.dataset.v===(p.pain||0)));
- $('#pSym').innerHTML=PSYM.map(x=>`<button type="button" class="c${p&&(p.sym||[]).includes(x)?' on':''}" data-s="${x}">${x}</button>`).join('');
  if(document.activeElement!==$('#pMemo'))$('#pMemo').value=p?.memo||'';
  const f=k=>{const[,mm,dd]=k.split('-');return +mm+'/'+ +dd};let nx='–';
  if(P.next){const t=new Date();t.setHours(0,0,0,0);const n=Math.round((P.next-t)/864e5);nx=P.late?`${P.late}일 늦어지는 중`:n===0?'오늘 예정':`D-${n} · ${P.next.getMonth()+1}/${P.next.getDate()}`}
@@ -847,7 +846,6 @@ $('#pOn').addEventListener('click',()=>pSet(v=>{if(v.p){delete v.p;return}v.p={f
  for(let i=2;i<=7;i++){const d=new Date(sel+'T00:00');d.setDate(d.getDate()-i);const pk=K(d);if(S.days[pk]?.p){for(let j=1;j<i;j++){const m=new Date(sel+'T00:00');m.setDate(m.getDate()-j);const mk2=K(m);const w=day(mk2);if(!w.p){w.p={flow:2,pain:0,sym:[],memo:''};save(mk2)}}break}}}));
 $('#pFlow').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&S.days[sel]?.p)pSet(v=>v.p.flow=+b.dataset.v)});
 $('#pPain').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&S.days[sel]?.p)pSet(v=>v.p.pain=+b.dataset.v)});
-$('#pSym').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&S.days[sel]?.p)pSet(v=>{const a=v.p.sym||(v.p.sym=[]);const x=b.dataset.s;v.p.sym=a.includes(x)?a.filter(y=>y!==x):a.concat(x)})});
 $('#pMemo').addEventListener('input',e=>{if(S.days[sel]?.p){S.days[sel].p.memo=e.target.value;save(sel)}});
 $('#grass').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(b)openDlg(b.dataset.gk)});
 $('#evC').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;evc=b.dataset.c;renderEv()});
