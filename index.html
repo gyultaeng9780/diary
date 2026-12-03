@@ -243,7 +243,7 @@ html:not(.day) .card{background:repeating-linear-gradient(90deg,rgba(255,255,255
 html.day .card.paper{background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 3px),linear-gradient(180deg,#efeff3,#dbdbe0)!important}
 .card>*:first-child{box-shadow:inset 0 3px 6px rgba(0,0,0,.35);border-bottom:1px solid rgba(255,255,255,.12)}
 html:not(.day) .card>*:first-child{background:#2b2c35}
-.card>h3:first-child{font-size:15px}
+.card>h3:first-child{font-size:15px;padding-top:13.12px;padding-bottom:14.88px}
 html .card>.navrow:first-child .ib,html .card>.lhead .tb{background:#535461!important;color:#efeff5!important}
 .card:has(>.weather){padding:0}.card>.weather:first-child{margin:0!important;border-radius:14px}
 html.day .card>*:first-child{background:#7b7c89;color:#fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.18);border-bottom:1px solid rgba(255,255,255,.35)}
@@ -905,6 +905,22 @@ const docsOf=s=>{const a=s?.docs||(Array.isArray(s)?s:[]);return a.map(d=>({id:d
 })();
 
 }
+
+/* 글자 자동 정중앙: 실제 글꼴로 글자 모양을 재서 칸 정중앙에 맞춤 */
+const acCv=document.createElement('canvas').getContext('2d');
+function acFix(){document.querySelectorAll('.c,.db,.ftag').forEach(el=>{if(el.children.length)return;const txt=el.textContent.trim();if(!txt)return;const r=el.getBoundingClientRect();if(!r.width||r.height>70)return;
+ const st=getComputedStyle(el),fl=/flex|grid/.test(st.display),vOK=fl&&st.alignItems==='center',hOK=(fl&&st.justifyContent==='center')||st.textAlign==='center';if(!vOK&&!hOK)return;
+ const rg=document.createRange();rg.selectNodeContents(el);const rs=[...rg.getClientRects()].filter(x=>x.width>0);if(rs.length!==1)return;const tr=rs[0];
+ acCv.font=`${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;const m=acCv.measureText(txt);
+ const base=tr.top+(tr.height-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent,x0=tr.left+(tr.width-m.width)/2;
+ const bt=parseFloat(st.borderTopWidth),bb=parseFloat(st.borderBottomWidth),bl=parseFloat(st.borderLeftWidth),br=parseFloat(st.borderRightWidth);
+ const dy=(base-m.actualBoundingBoxAscent+base+m.actualBoundingBoxDescent)/2-(r.top+bt+r.bottom-bb)/2,dx=(x0-m.actualBoundingBoxLeft+x0+m.actualBoundingBoxRight)/2-(r.left+bl+r.right-br)/2;
+ if(!el.__b){el.__b={t:parseFloat(st.paddingTop),b:parseFloat(st.paddingBottom),l:parseFloat(st.paddingLeft),r:parseFloat(st.paddingRight)};el.__o={y:0,x:0}}
+ const tb=matchMedia('(pointer:coarse)').matches?.5:0,ey=dy-tb;let ch=false;if(vOK&&Math.abs(ey)>.15){el.__o.y-=ey;ch=true}if(hOK&&Math.abs(dx)>.15){el.__o.x-=dx;ch=true}if(!ch)return;
+ const B=el.__b,o=el.__o,S2=(p,v)=>el.style.setProperty(p,v.toFixed(2)+'px','important');
+ if(vOK){S2('padding-top',B.t+Math.max(0,2*o.y));S2('padding-bottom',B.b+Math.max(0,-2*o.y))}if(hOK){S2('padding-left',B.l+Math.max(0,2*o.x));S2('padding-right',B.r+Math.max(0,-2*o.x))}})}
+let acR=0;const acGo=()=>{cancelAnimationFrame(acR);acR=requestAnimationFrame(()=>{acFix();requestAnimationFrame(acFix)})};
+document.fonts.ready.then(()=>{acGo();new MutationObserver(acGo).observe(document.body,{childList:true,subtree:true,characterData:true});addEventListener('hashchange',()=>setTimeout(acGo,60));addEventListener('resize',acGo);document.addEventListener('click',()=>setTimeout(acGo,60))});
 </script>
 </body>
 </html>
